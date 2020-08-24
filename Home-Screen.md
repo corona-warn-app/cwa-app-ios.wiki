@@ -15,13 +15,9 @@ We create and configure this compositional layout in `HomeLayout` class.
 ## Sections and configurators
 
 To show content on home screen we need to provide array of sections - `SectionConfiguration`.
-`SectionConfiguration` is typealias `(Section, [CollectionViewCellConfiguratorAny])`. `Section` is just enum, but
-`CollectionViewCellConfiguratorAny` is more interesting part here, it's type-erased protocol, which allow us to provide
-any type of model for cell, we called it `configurators`.
+`SectionConfiguration` is typealias `(Section, [CollectionViewCellConfiguratorAny])`. `Section` is just enum, but `CollectionViewCellConfiguratorAny` is more interesting part here, it's type-erased protocol, which allow us to provide any type of model for cell, we called it _configurators_.
 
-`HomeViewController` gets these section information from `HomeInteractor`. `HomeInteractor` builds sections for
-`HomeViewController` and update them. How 'HomeInteractor' understand what type of cell it has to build and update? It gets
-these information from `State`.
+`HomeViewController` gets these section information from `HomeInteractor`. `HomeInteractor` builds sections for `HomeViewController` and update them. How 'HomeInteractor' understand what type of cell it has to build and update? It gets these information from `State`.
 
 ## State
 
@@ -31,8 +27,7 @@ these information from `State`.
 
 `SceneDelegate` -> `Coordinator` -> `HomeViewController` -> `HomeInteractor`
 
-So, for example, if we have new risk status, the state in `SceneDelegate` will be changed and than it triggers update
-of level below - Home screen. When state of HomeInteractor is changed it triggers a method of rebuilding sections and after that UI will be updated. 
+So, for example, if we have new risk status, the state in `SceneDelegate` will be changed and than it triggers update of level below - Home screen. When state of HomeInteractor is changed it triggers a method of rebuilding sections and after that UI will be updated. 
 
 ## FAQ
 
